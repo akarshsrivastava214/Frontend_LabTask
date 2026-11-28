@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f0f4f8;
+      padding-top: 25px;
+    }
+    h2 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+    table {
+      margin: auto;
+      border: 2px solid #444;
+      padding: 12px;
+      background-color: #e2e8f0;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    #display {
+      width: 205px;
+      height: 40px;
+      font-size: 20px;
+      text-align: right;
+      padding: 5px;
+      border: 1px solid #999;
+      border-radius: 5px;
+      background-color: white;
+      margin-bottom: 8px;
+    }
+    button {
+      width: 50px;
+      height: 50px;
+      font-size: 20px;
+      background-color: #ffffff;
+      color: #222;
+      border: 1px solid #bbb;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background-color: #d1d5db;
+      transform: scale(1.05);
+    }
+
+    .operator {
+      background-color: #4a90e2;
+      color: white;
+    }
+
+    .operator:hover {
+      background-color: #357abd;
+    }
+
+    .clear {
+      background-color: #e74c3c;
+      color: white;
+    }
+
+    .clear:hover {
+      background-color: #c0392b;
+    }
+
+    .equals {
+      background-color: #27ae60;
+      color: white;
+    }
+
+    .equals:hover {
+      background-color: #219150;
+    }
+</style>
+</head>
+<body>
+
+  <h2>Calculator</h2>
+
+  <table>
+    <tr>
+      <td colspan="4">
+        <input type="text" id="display" readonly>
+      </td>
+    </tr>
+    <tr>
+      <td><button onclick="addToDisplay('7')">7</button></td>
+      <td><button onclick="addToDisplay('8')">8</button></td>
+      <td><button onclick="addToDisplay('9')">9</button></td>
+      <td><button class="operator" onclick="addToDisplay('/')">/</button></td>
+    </tr>
+    <tr>
+      <td><button onclick="addToDisplay('4')">4</button></td>
+      <td><button onclick="addToDisplay('5')">5</button></td>
+      <td><button onclick="addToDisplay('6')">6</button></td>
+      <td><button class="operator" onclick="addToDisplay('*')">x</button></td>
+    </tr>
+    <tr>
+      <td><button onclick="addToDisplay('1')">1</button></td>
+      <td><button onclick="addToDisplay('2')">2</button></td>
+      <td><button onclick="addToDisplay('3')">3</button></td>
+      <td><button class="operator" onclick="addToDisplay('-')">-</button></td>
+    </tr>
+    <tr>
+      <td><button onclick="addToDisplay('0')">0</button></td>
+      <td><button onclick="addToDisplay('.')">.</button></td>
+      <td><button class="operator" onclick="addToDisplay('%')">%</button></td>
+      <td><button class="operator" onclick="addToDisplay('+')">+</button></td>
+    </tr>
+    <tr>
+      <td><button class="clear" onclick="clearDisplay()">C</button></td>
+      <td colspan="3"><button class="equals" onclick="calculate()" style="width: 160px">=</button></td>
+    </tr>
+  </table>
+
+  <script>
+    var display = document.getElementById("display");
+    function addToDisplay(value) {
+      display.value = display.value + value;
+    }
+    function calculate() {
+      display.value = eval(display.value);
+    }
+    function clearDisplay() {
+      display.value = "";
+    }
+  </script>
+</body>
+</html>
