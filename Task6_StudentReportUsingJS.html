@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Marks Management</title>
+</head>
+<body>
+    <h2>Student Marks Report</h2>
+    <script>
+        const students = [
+            { name: "Akarsh", marks: 85 },
+            { name: "Adarsh", marks: 32 },
+            { name: "Nakul", marks: 67 },
+            { name: "Ayush", marks: 90 },
+            { name: "Anurag", marks: 28 }
+        ];
+        // Function to process student marks
+        function processStudents(students) {
+            // Adding 5 grace marks to each student without exceeding 100
+            const updatedStudents = students.map(student => {
+                return {
+                    name: student.name,
+                    marks: Math.min(student.marks + 5, 100)
+                };
+            });
+            // Selecting the passing students
+            const passedStudents = updatedStudents.filter(
+                student => student.marks >= 40
+            );
+            // Calculating the average marks of the passing students
+            const totalMarks = passedStudents.reduce(
+                (total, student) => total + student.marks,
+                0
+            );
+            const averageMarks = passedStudents.length > 0
+                ? totalMarks / passedStudents.length
+                : 0;
+            // Display the passing students
+            console.log("Passing Students:");
+            passedStudents.forEach(student => {
+                console.log(
+                    student.name + " - " + student.marks
+                );
+            });
+            return {
+                passedStudents,
+                averageMarks
+            };
+        }
+        // IIFE to display the final report of the students
+        (function () {
+            const report = processStudents(students);
+
+            console.log("Final Report");
+            console.log(
+                "Average Marks:",
+                report.averageMarks.toFixed(2)
+            );
+            console.log(
+                "Total Passing Students:",
+                report.passedStudents.length
+            );
+        }
+    )();
+    </script>
+</body>
+</html>

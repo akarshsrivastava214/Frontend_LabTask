@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery</title>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background-color: #eaf2f8;
+        padding: 30px;
+    }
+
+    .gallery {
+        max-width: 700px;
+        margin: auto;
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 15px;
+    }
+
+    #mainImage {
+        width: 100%;
+        max-height: 450px;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+
+    .thumbnails {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+    }
+
+    .thumbnails img {
+        width: 110px;
+        height: 75px;
+        object-fit: cover;
+        cursor: pointer;
+        border: 3px solid transparent;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+    .thumbnails img:hover {
+        border-color: #0d6efd;
+        transform: scale(1.08);
+    }
+    </style>
+</head>
+<body>
+
+    <div class="gallery">
+        <h2>My Image Gallery</h2>
+
+        <img id="mainImage"
+             src="https://images.unsplash.com/photo-1793622316804-e3902369044e?q=80&w=1015&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                alt="Main Image">
+
+        <div class="thumbnails">
+            <img
+                src="https://images.unsplash.com/photo-1791130711532-f2445711e9de?q=80&w=2049&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                alt="Forest"
+                data-large="https://images.unsplash.com/photo-1791130711532-f2445711e9de?q=80&w=2049&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
+
+            <img
+                src="https://images.unsplash.com/photo-1735370229619-db27d5eed8ef?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                alt="Mountains"
+                data-large="https://images.unsplash.com/photo-1735370229619-db27d5eed8ef?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
+
+            <img
+                src="https://images.unsplash.com/photo-1795506195225-0275aadfced7?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                alt="Beach"
+                data-large="https://images.unsplash.com/photo-1795506195225-0275aadfced7?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
+
+            <img
+                src="https://images.unsplash.com/photo-1795348781786-e08cb367c66b?q=80&w=1064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                alt="City"
+                data-large="https://images.unsplash.com/photo-1795348781786-e08cb367c66b?q=80&w=1064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
+        </div>
+    </div>
+
+    <script>
+        const mainImage = document.getElementById("mainImage");
+        const thumbnails =document.querySelectorAll(".thumbnails img");
+        thumbnails.forEach(function (thumbnail) {
+            thumbnail.addEventListener("click", function () {
+                mainImage.src = thumbnail.dataset.large;
+                mainImage.alt = thumbnail.alt;
+            }
+        );
+        }
+    );
+    </script>
+</body>
+</html>
